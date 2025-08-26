@@ -56,7 +56,7 @@ const Login = () => {
         <div className="text-center">
           <Link to="/" className="flex items-center justify-center space-x-2 mb-8">
             <div className="w-12 h-12 bg-gradient-to-br from-golden-500 to-golden-600 rounded-xl flex items-center justify-center shadow-golden">
-              <Heart className="w-6 h-6 text-black" />
+              <Heart className="w-6 h-6 text-neutral-900" />
             </div>
             <span className="text-2xl font-bold text-gradient-golden">
               DiabetesReversal
