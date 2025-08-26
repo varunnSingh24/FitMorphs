@@ -102,7 +102,7 @@ const Dashboard = () => {
         <div className="mb-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center space-x-4 mb-4 sm:mb-0">
-              <div className="w-16 h-16 bg-gradient-to-br from-golden-500 to-golden-600 rounded-2xl flex items-center justify-center text-black font-bold text-xl shadow-golden">
+              <div className="w-16 h-16 bg-gradient-to-br from-golden-500 to-golden-600 rounded-2xl flex items-center justify-center text-neutral-900 font-bold text-xl shadow-golden">
                 {userData.avatar}
               </div>
               <div>
