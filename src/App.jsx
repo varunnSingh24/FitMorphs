@@ -1,25 +1,54 @@
-import React from 'react'
+import React, { Suspense, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout/Layout'
-import LandingPage from './pages/LandingPage'
-import Dashboard from './pages/Dashboard'
-import Resources from './pages/Resources'
-import Consultation from './pages/Consultation'
-import Login from './pages/Login'
-import Register from './pages/Register'
+import AccessibilityProvider from './components/Common/AccessibilityProvider'
+import ErrorBoundary from './components/Common/ErrorBoundary'
+import LoadingSpinner from './components/Common/LoadingSpinner'
+import { 
+  LazyLandingPage,
+  LazyDashboard,
+  LazyResources,
+  LazyConsultation,
+  LazyLogin,
+  LazyRegister,
+  preloadCriticalResources,
+  registerServiceWorker
+} from './utils/performance'
 
 function App() {
+  useEffect(() => {
+    // Initialize performance optimizations
+    preloadCriticalResources()
+    registerServiceWorker()
+
+    // Cleanup function
+    return () => {
+      // Cleanup any global resources when app unmounts
+      if (window.performanceCleanup) {
+        window.performanceCleanup.forEach(cleanup => cleanup())
+      }
+    }
+  }, [])
+
   return (
-    <Routes>
-      <Route path="/" element={<Layout />}>
-        <Route index element={<LandingPage />} />
-        <Route path="dashboard" element={<Dashboard />} />
-        <Route path="resources" element={<Resources />} />
-        <Route path="consultation" element={<Consultation />} />
-        <Route path="login" element={<Login />} />
-        <Route path="register" element={<Register />} />
-      </Route>
-    </Routes>
+    <ErrorBoundary>
+      <AccessibilityProvider>
+        <div className="App">
+          <Suspense fallback={<LoadingSpinner />}>
+            <Routes>
+              <Route path="/" element={<Layout />}>
+                <Route index element={<LazyLandingPage />} />
+                <Route path="dashboard" element={<LazyDashboard />} />
+                <Route path="resources" element={<LazyResources />} />
+                <Route path="consultation" element={<LazyConsultation />} />
+                <Route path="login" element={<LazyLogin />} />
+                <Route path="register" element={<LazyRegister />} />
+              </Route>
+            </Routes>
+          </Suspense>
+        </div>
+      </AccessibilityProvider>
+    </ErrorBoundary>
   )
 }
 
