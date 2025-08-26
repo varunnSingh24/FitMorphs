@@ -7,35 +7,49 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Health & Trust Primary Colors
+        // Primary Black palette
         primary: {
-          50: '#f0fdf9',
-          100: '#ccfbef',
-          200: '#99f6e0',
-          300: '#5eead4',
-          400: '#2dd4bf',
-          500: '#14b8a6',
-          600: '#0d9488',
-          700: '#0f766e',
-          800: '#115e59',
-          900: '#134e4a',
-          950: '#042f2e'
+          50: '#f6f6f6',
+          100: '#e7e7e7',
+          200: '#d1d1d1',
+          300: '#b0b0b0',
+          400: '#888888',
+          500: '#6d6d6d',
+          600: '#5d5d5d',
+          700: '#4f4f4f',
+          800: '#454545',
+          900: '#3d3d3d',
+          950: '#1a1a1a'
         },
-        // Trust Blue
-        trust: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-          950: '#172554'
+        // Golden accent colors
+        golden: {
+          50: '#fffdf7',
+          100: '#fffaeb',
+          200: '#fff2c7',
+          300: '#ffe799',
+          400: '#ffd54f',
+          500: '#ffb300',
+          600: '#e68900',
+          700: '#bf6f02',
+          800: '#9c5608',
+          900: '#7f470b',
+          950: '#451f00'
         },
-        // Success Green for positive health metrics
+        // Elite Black (deeper blacks)
+        black: {
+          50: '#f8f8f8',
+          100: '#f0f0f0',
+          200: '#e4e4e4',
+          300: '#d1d1d1',
+          400: '#b4b4b4',
+          500: '#9a9a9a',
+          600: '#818181',
+          700: '#6a6a6a',
+          800: '#5a5a5a',
+          900: '#4e4e4e',
+          950: '#0a0a0a'
+        },
+        // Success (keeping some green for health metrics)
         success: {
           50: '#f0fdf4',
           100: '#dcfce7',
@@ -49,21 +63,21 @@ export default {
           900: '#14532d',
           950: '#052e16'
         },
-        // Warning for moderate health indicators
+        // Warning (golden variant)
         warning: {
-          50: '#fffbeb',
-          100: '#fef3c7',
-          200: '#fde68a',
-          300: '#fcd34d',
-          400: '#fbbf24',
-          500: '#f59e0b',
-          600: '#d97706',
-          700: '#b45309',
-          800: '#92400e',
-          900: '#78350f',
-          950: '#451a03'
+          50: '#fffdf7',
+          100: '#fffaeb',
+          200: '#fff2c7',
+          300: '#ffe799',
+          400: '#ffd54f',
+          500: '#ffb300',
+          600: '#e68900',
+          700: '#bf6f02',
+          800: '#9c5608',
+          900: '#7f470b',
+          950: '#451f00'
         },
-        // Critical for health alerts
+        // Critical (keeping red for alerts)
         critical: {
           50: '#fef2f2',
           100: '#fee2e2',
@@ -77,7 +91,7 @@ export default {
           900: '#7f1d1d',
           950: '#450a0a'
         },
-        // Neutral grays for text and backgrounds
+        // Neutral grays (darker theme)
         neutral: {
           50: '#fafafa',
           100: '#f5f5f5',
@@ -131,19 +145,21 @@ export default {
         '3xl': '1.5rem',
       },
       boxShadow: {
-        'health': '0 4px 6px -1px rgba(20, 184, 166, 0.1), 0 2px 4px -1px rgba(20, 184, 166, 0.06)',
-        'trust': '0 4px 6px -1px rgba(59, 130, 246, 0.1), 0 2px 4px -1px rgba(59, 130, 246, 0.06)',
+        'golden': '0 4px 6px -1px rgba(255, 179, 0, 0.1), 0 2px 4px -1px rgba(255, 179, 0, 0.06)',
+        'black': '0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2)',
         'elevation-1': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
         'elevation-2': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
         'elevation-3': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
         'elevation-4': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+        'glow-golden': '0 0 20px rgba(255, 179, 0, 0.3), 0 0 40px rgba(255, 179, 0, 0.1)',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'slide-up': 'slideUp 0.5s ease-out',
         'slide-down': 'slideDown 0.5s ease-out',
-        'pulse-health': 'pulseHealth 2s infinite',
+        'pulse-golden': 'pulseGolden 2s infinite',
         'bounce-subtle': 'bounceSubtle 1s ease-in-out',
+        'glow': 'glow 2s ease-in-out infinite alternate',
       },
       keyframes: {
         fadeIn: {
@@ -158,15 +174,19 @@ export default {
           '0%': { transform: 'translateY(-20px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },
-        pulseHealth: {
-          '0%, 100%': { boxShadow: '0 0 0 0 rgba(20, 184, 166, 0.7)' },
-          '70%': { boxShadow: '0 0 0 10px rgba(20, 184, 166, 0)' },
+        pulseGolden: {
+          '0%, 100%': { boxShadow: '0 0 0 0 rgba(255, 179, 0, 0.7)' },
+          '70%': { boxShadow: '0 0 0 10px rgba(255, 179, 0, 0)' },
         },
         bounceSubtle: {
           '0%, 20%, 53%, 80%, 100%': { transform: 'translateY(0)' },
           '40%, 43%': { transform: 'translateY(-8px)' },
           '70%': { transform: 'translateY(-4px)' },
           '90%': { transform: 'translateY(-2px)' },
+        },
+        glow: {
+          '0%': { boxShadow: '0 0 5px rgba(255, 179, 0, 0.2), 0 0 10px rgba(255, 179, 0, 0.2), 0 0 15px rgba(255, 179, 0, 0.2)' },
+          '100%': { boxShadow: '0 0 10px rgba(255, 179, 0, 0.4), 0 0 20px rgba(255, 179, 0, 0.4), 0 0 30px rgba(255, 179, 0, 0.4)' },
         },
       },
     },

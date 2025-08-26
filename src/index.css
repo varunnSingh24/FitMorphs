@@ -11,12 +11,12 @@
   }
   
   body {
-    @apply bg-neutral-50 text-neutral-900 antialiased;
+    @apply bg-black-950 text-neutral-100 antialiased;
   }
   
   /* Focus styles for accessibility */
   *:focus {
-    @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+    @apply outline-none ring-2 ring-golden-500 ring-offset-2 ring-offset-black-950;
   }
   
   /* Smooth scrolling */
@@ -28,37 +28,37 @@
 @layer components {
   /* Button Components */
   .btn-primary {
-    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium px-6 py-3 rounded-xl transition-all duration-200 shadow-health hover:shadow-elevation-2 focus:ring-primary-500;
+    @apply bg-gradient-to-r from-golden-500 to-golden-600 hover:from-golden-600 hover:to-golden-700 text-black font-medium px-6 py-3 rounded-xl transition-all duration-200 shadow-golden hover:shadow-glow-golden focus:ring-golden-500;
   }
   
   .btn-secondary {
-    @apply bg-trust-600 hover:bg-trust-700 text-white font-medium px-6 py-3 rounded-xl transition-all duration-200 shadow-trust hover:shadow-elevation-2 focus:ring-trust-500;
+    @apply bg-gradient-to-r from-black-900 to-black-950 hover:from-black-800 hover:to-black-900 text-golden-400 border border-golden-500 font-medium px-6 py-3 rounded-xl transition-all duration-200 shadow-black hover:shadow-elevation-2 focus:ring-golden-500;
   }
   
   .btn-outline {
-    @apply border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white font-medium px-6 py-3 rounded-xl transition-all duration-200 focus:ring-primary-500;
+    @apply border-2 border-golden-500 text-golden-500 hover:bg-golden-500 hover:text-black font-medium px-6 py-3 rounded-xl transition-all duration-200 focus:ring-golden-500;
   }
   
   .btn-ghost {
-    @apply text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 font-medium px-6 py-3 rounded-xl transition-all duration-200 focus:ring-neutral-500;
+    @apply text-neutral-400 hover:text-golden-400 hover:bg-black-900 font-medium px-6 py-3 rounded-xl transition-all duration-200 focus:ring-golden-500;
   }
   
   /* Card Components */
   .card {
-    @apply bg-white rounded-2xl shadow-elevation-1 border border-neutral-200;
+    @apply bg-black-900 rounded-2xl shadow-elevation-1 border border-neutral-800;
   }
   
   .card-elevated {
-    @apply bg-white rounded-2xl shadow-elevation-3 border border-neutral-200;
+    @apply bg-black-900 rounded-2xl shadow-elevation-3 border border-neutral-700;
   }
   
   .card-health {
-    @apply bg-white rounded-2xl shadow-health border border-primary-200;
+    @apply bg-black-900 rounded-2xl shadow-golden border border-golden-800;
   }
   
   /* Input Components */
   .input-field {
-    @apply w-full px-4 py-3 border border-neutral-300 rounded-xl focus:border-primary-500 focus:ring-primary-500 transition-colors duration-200;
+    @apply w-full px-4 py-3 bg-black-900 border border-neutral-700 text-neutral-100 rounded-xl focus:border-golden-500 focus:ring-golden-500 transition-colors duration-200;
   }
   
   .input-error {
@@ -67,48 +67,48 @@
   
   /* Typography */
   .heading-xl {
-    @apply text-4xl md:text-5xl font-bold text-neutral-900 leading-tight;
+    @apply text-4xl md:text-5xl font-bold text-neutral-100 leading-tight;
   }
   
   .heading-lg {
-    @apply text-3xl md:text-4xl font-bold text-neutral-900 leading-tight;
+    @apply text-3xl md:text-4xl font-bold text-neutral-100 leading-tight;
   }
   
   .heading-md {
-    @apply text-2xl md:text-3xl font-semibold text-neutral-900 leading-tight;
+    @apply text-2xl md:text-3xl font-semibold text-neutral-100 leading-tight;
   }
   
   .heading-sm {
-    @apply text-xl md:text-2xl font-semibold text-neutral-900 leading-tight;
+    @apply text-xl md:text-2xl font-semibold text-neutral-100 leading-tight;
   }
   
   .body-lg {
-    @apply text-lg text-neutral-700 leading-relaxed;
+    @apply text-lg text-neutral-300 leading-relaxed;
   }
   
   .body-base {
-    @apply text-base text-neutral-700 leading-relaxed;
+    @apply text-base text-neutral-300 leading-relaxed;
   }
   
   .body-sm {
-    @apply text-sm text-neutral-600 leading-relaxed;
+    @apply text-sm text-neutral-400 leading-relaxed;
   }
   
   /* Health Status Indicators */
   .status-excellent {
-    @apply bg-success-50 text-success-800 border border-success-200;
+    @apply bg-success-950 text-success-400 border border-success-800;
   }
   
   .status-good {
-    @apply bg-primary-50 text-primary-800 border border-primary-200;
+    @apply bg-golden-950 text-golden-400 border border-golden-800;
   }
   
   .status-moderate {
-    @apply bg-warning-50 text-warning-800 border border-warning-200;
+    @apply bg-warning-950 text-warning-400 border border-warning-800;
   }
   
   .status-needs-attention {
-    @apply bg-critical-50 text-critical-800 border border-critical-200;
+    @apply bg-critical-950 text-critical-400 border border-critical-800;
   }
   
   /* Animation Classes */
@@ -128,7 +128,7 @@
   
   /* Loading States */
   .loading-pulse {
-    @apply animate-pulse bg-neutral-200 rounded;
+    @apply animate-pulse bg-neutral-800 rounded;
   }
   
   /* Grid Layouts */
@@ -145,7 +145,7 @@
   /* Custom scrollbar */
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: theme('colors.neutral.400') theme('colors.neutral.100');
+    scrollbar-color: theme('colors.golden.600') theme('colors.black.900');
   }
   
   .scrollbar-thin::-webkit-scrollbar {
@@ -153,29 +153,45 @@
   }
   
   .scrollbar-thin::-webkit-scrollbar-track {
-    background: theme('colors.neutral.100');
+    background: theme('colors.black.900');
   }
   
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: theme('colors.neutral.400');
+    background: theme('colors.golden.600');
     border-radius: 3px;
   }
   
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background: theme('colors.neutral.500');
+    background: theme('colors.golden.500');
   }
   
   /* Text gradients */
-  .text-gradient-health {
-    background: linear-gradient(135deg, theme('colors.primary.600'), theme('colors.trust.600'));
+  .text-gradient-golden {
+    background: linear-gradient(135deg, theme('colors.golden.400'), theme('colors.golden.600'));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-elite {
+    background: linear-gradient(135deg, theme('colors.golden.500'), theme('colors.neutral.200'));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
   
   /* Backdrop blur utilities */
-  .backdrop-blur-health {
+  .backdrop-blur-dark {
     backdrop-filter: blur(8px);
-    background-color: rgba(255, 255, 255, 0.8);
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+  
+  /* Golden glow effects */
+  .glow-golden {
+    box-shadow: 0 0 20px rgba(255, 179, 0, 0.3);
+  }
+  
+  .glow-golden-intense {
+    box-shadow: 0 0 30px rgba(255, 179, 0, 0.5), 0 0 60px rgba(255, 179, 0, 0.3);
   }
 }
