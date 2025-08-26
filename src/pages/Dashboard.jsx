@@ -48,7 +48,7 @@ const Dashboard = () => {
       change: "-15 lbs",
       status: "on-track",
       icon: Target,
-      color: "primary"
+      color: "golden"
     },
     {
       title: "HbA1c",
@@ -66,7 +66,7 @@ const Dashboard = () => {
       change: "+12%",
       status: "good",
       icon: Activity,
-      color: "trust"
+      color: "golden"
     }
   ]
 
@@ -88,7 +88,7 @@ const Dashboard = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'excellent': return 'success'
-      case 'good': return 'primary'
+      case 'good': return 'golden'
       case 'moderate': return 'warning'
       case 'needs-attention': return 'critical'
       default: return 'neutral'
@@ -96,18 +96,18 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50 py-8">
+    <div className="min-h-screen bg-black-950 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center space-x-4 mb-4 sm:mb-0">
-              <div className="w-16 h-16 bg-gradient-to-br from-primary-500 to-trust-500 rounded-2xl flex items-center justify-center text-white font-bold text-xl">
+              <div className="w-16 h-16 bg-gradient-to-br from-golden-500 to-golden-600 rounded-2xl flex items-center justify-center text-black font-bold text-xl shadow-golden">
                 {userData.avatar}
               </div>
               <div>
                 <h1 className="heading-md">Welcome back, {userData.name}!</h1>
-                <p className="text-neutral-600">
+                <p className="text-neutral-400">
                   Member since {userData.joinDate} • {userData.currentStreak} day streak 🔥
                 </p>
               </div>
@@ -140,19 +140,19 @@ const Dashboard = () => {
           </div>
           
           {/* Progress Bar */}
-          <div className="mt-6 bg-white rounded-xl p-6 shadow-elevation-1">
+          <div className="mt-6 bg-black-900 border border-neutral-800 rounded-xl p-6 shadow-elevation-1">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold text-neutral-900">Program Progress</h3>
-              <span className="text-primary-600 font-semibold">{userData.programProgress}%</span>
+              <h3 className="font-semibold text-golden-400">Elite Program Progress</h3>
+              <span className="text-golden-500 font-semibold">{userData.programProgress}%</span>
             </div>
-            <div className="w-full bg-neutral-200 rounded-full h-3" role="progressbar" aria-valuenow={userData.programProgress} aria-valuemin="0" aria-valuemax="100">
+            <div className="w-full bg-neutral-800 rounded-full h-3" role="progressbar" aria-valuenow={userData.programProgress} aria-valuemin="0" aria-valuemax="100">
               <div 
-                className="bg-gradient-to-r from-primary-500 to-trust-500 h-3 rounded-full transition-all duration-500"
+                className="bg-gradient-to-r from-golden-500 to-golden-600 h-3 rounded-full transition-all duration-500 shadow-golden"
                 style={{ width: `${userData.programProgress}%` }}
               ></div>
             </div>
-            <p className="text-sm text-neutral-600 mt-2">
-              Excellent progress! You're on track to complete your diabetes reversal program.
+            <p className="text-sm text-neutral-400 mt-2">
+              Excellent progress! You're on track to complete your elite diabetes reversal program.
             </p>
           </div>
         </div>
@@ -160,13 +160,21 @@ const Dashboard = () => {
         {/* Health Metrics Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {healthMetrics.map((metric, index) => (
-            <div key={index} className="card p-6 hover:shadow-elevation-2 transition-all duration-200">
+            <div key={index} className="card p-6 hover:shadow-elevation-2 hover:glow-golden transition-all duration-200">
               <div className="flex items-center justify-between mb-4">
-                <div className={`w-12 h-12 bg-${metric.color}-100 rounded-xl flex items-center justify-center`}>
-                  <metric.icon className={`w-6 h-6 text-${metric.color}-600`} aria-hidden="true" />
+                <div className={`w-12 h-12 ${
+                  metric.color === 'golden' ? 'bg-golden-950 border border-golden-800' :
+                  metric.color === 'success' ? 'bg-success-950 border border-success-800' :
+                  'bg-neutral-800 border border-neutral-700'
+                } rounded-xl flex items-center justify-center`}>
+                  <metric.icon className={`w-6 h-6 ${
+                    metric.color === 'golden' ? 'text-golden-400' :
+                    metric.color === 'success' ? 'text-success-400' :
+                    'text-neutral-400'
+                  }`} aria-hidden="true" />
                 </div>
                 <div className={`flex items-center space-x-1 text-sm font-medium ${
-                  metric.trend === 'up' ? 'text-success-600' : 'text-success-600'
+                  metric.trend === 'up' ? 'text-success-400' : 'text-success-400'
                 }`}>
                   {metric.trend === 'up' ? (
                     <TrendingUp className="w-4 h-4" aria-hidden="true" />
@@ -177,8 +185,8 @@ const Dashboard = () => {
                 </div>
               </div>
               
-              <h3 className="text-sm text-neutral-600 mb-1">{metric.title}</h3>
-              <p className="text-2xl font-bold text-neutral-900 mb-2">{metric.value}</p>
+              <h3 className="text-sm text-neutral-400 mb-1">{metric.title}</h3>
+              <p className="text-2xl font-bold text-golden-400 mb-2">{metric.value}</p>
               <div className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium status-${metric.status}`}>
                 {metric.status === 'excellent' || metric.status === 'good' ? (
                   <CheckCircle className="w-3 h-3 mr-1" aria-hidden="true" />
@@ -216,7 +224,7 @@ const Dashboard = () => {
           <div className="lg:col-span-1">
             <div className="card p-6">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="heading-sm">Today's Tasks</h3>
+                <h3 className="heading-sm text-golden-400">Today's Tasks</h3>
                 <button 
                   className="btn-ghost p-2"
                   aria-label="Add new task"
@@ -227,19 +235,19 @@ const Dashboard = () => {
               
               <div className="space-y-4" role="list">
                 {todaysTasks.map((task) => (
-                  <div key={task.id} className="flex items-center space-x-3 p-3 rounded-lg hover:bg-neutral-50 transition-colors" role="listitem">
+                  <div key={task.id} className="flex items-center space-x-3 p-3 rounded-lg hover:bg-black-950 transition-colors" role="listitem">
                     <button 
                       className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                         task.completed 
                           ? 'bg-success-500 border-success-500' 
-                          : 'border-neutral-300 hover:border-primary-500'
+                          : 'border-golden-500 hover:border-golden-400'
                       }`}
                       aria-label={`Mark ${task.title} as ${task.completed ? 'incomplete' : 'complete'}`}
                     >
                       {task.completed && <CheckCircle className="w-3 h-3 text-white" />}
                     </button>
                     <div className="flex-1">
-                      <p className={`text-sm ${task.completed ? 'text-neutral-500 line-through' : 'text-neutral-900'}`}>
+                      <p className={`text-sm ${task.completed ? 'text-neutral-500 line-through' : 'text-neutral-300'}`}>
                         {task.title}
                       </p>
                       <p className="text-xs text-neutral-500">{task.time}</p>
@@ -248,10 +256,10 @@ const Dashboard = () => {
                 ))}
               </div>
               
-              <div className="mt-6 pt-4 border-t border-neutral-200">
+              <div className="mt-6 pt-4 border-t border-neutral-800">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-neutral-600">Completed</span>
-                  <span className="font-semibold text-success-600">
+                  <span className="text-neutral-400">Completed</span>
+                  <span className="font-semibold text-success-400">
                     {todaysTasks.filter(task => task.completed).length}/{todaysTasks.length}
                   </span>
                 </div>
@@ -263,7 +271,7 @@ const Dashboard = () => {
           <div className="lg:col-span-2">
             <div className="card p-6">
               <div className="flex items-center justify-between mb-6">
-                <h3 className="heading-sm">Today's Blood Sugar</h3>
+                <h3 className="heading-sm text-golden-400">Today's Blood Sugar</h3>
                 <div className="flex items-center space-x-2">
                   <button 
                     className="btn-ghost text-sm"
@@ -285,9 +293,9 @@ const Dashboard = () => {
               {/* Readings Grid */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                 {recentReadings.map((reading, index) => (
-                  <div key={index} className="text-center p-4 rounded-xl bg-neutral-50">
-                    <p className="text-sm text-neutral-600 mb-1">{reading.time}</p>
-                    <p className="text-xl font-bold text-neutral-900 mb-2">{reading.value}</p>
+                  <div key={index} className="text-center p-4 rounded-xl bg-black-950 border border-neutral-800">
+                    <p className="text-sm text-neutral-400 mb-1">{reading.time}</p>
+                    <p className="text-xl font-bold text-golden-400 mb-2">{reading.value}</p>
                     <div className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium status-${reading.status}`}>
                       <div className={`w-2 h-2 rounded-full mr-1 bg-${getStatusColor(reading.status)}-500`}></div>
                       {reading.status}
@@ -297,10 +305,10 @@ const Dashboard = () => {
               </div>
 
               {/* Chart Placeholder */}
-              <div className="bg-gradient-to-br from-neutral-50 to-primary-25 rounded-xl p-8 text-center">
-                <Activity className="w-12 h-12 text-primary-400 mx-auto mb-4" />
-                <h4 className="font-semibold text-neutral-900 mb-2">Interactive Charts Available</h4>
-                <p className="text-sm text-neutral-600 mb-4">
+              <div className="bg-gradient-to-br from-black-950 to-golden-950 border border-golden-800 rounded-xl p-8 text-center">
+                <Activity className="w-12 h-12 text-golden-400 mx-auto mb-4" />
+                <h4 className="font-semibold text-golden-400 mb-2">Interactive Charts Available</h4>
+                <p className="text-sm text-neutral-400 mb-4">
                   Click "Show Detailed Charts" above to view comprehensive glucose trends and analytics.
                 </p>
                 <button
@@ -318,19 +326,29 @@ const Dashboard = () => {
         <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { icon: Heart, label: "Log Medication", color: "critical", action: "Log medication" },
-            { icon: Target, label: "Track Weight", color: "primary", action: "Track weight" },
-            { icon: Calendar, label: "Book Appointment", color: "trust", action: "Book appointment" },
-            { icon: Award, label: "View Progress", color: "success", action: "View progress" }
+            { icon: Target, label: "Track Weight", color: "golden", action: "Track weight" },
+            { icon: Calendar, label: "Book Appointment", color: "success", action: "Book appointment" },
+            { icon: Award, label: "View Progress", color: "golden", action: "View progress" }
           ].map((action, index) => (
             <button 
               key={index}
-              className="card p-6 hover:shadow-elevation-2 transition-all duration-200 text-center"
+              className="card p-6 hover:shadow-elevation-2 hover:glow-golden transition-all duration-200 text-center"
               aria-label={action.action}
             >
-              <div className={`w-12 h-12 bg-${action.color}-100 rounded-xl flex items-center justify-center mx-auto mb-3`}>
-                <action.icon className={`w-6 h-6 text-${action.color}-600`} aria-hidden="true" />
+              <div className={`w-12 h-12 ${
+                action.color === 'golden' ? 'bg-golden-950 border border-golden-800' :
+                action.color === 'success' ? 'bg-success-950 border border-success-800' :
+                action.color === 'critical' ? 'bg-critical-950 border border-critical-800' :
+                'bg-neutral-800 border border-neutral-700'
+              } rounded-xl flex items-center justify-center mx-auto mb-3`}>
+                <action.icon className={`w-6 h-6 ${
+                  action.color === 'golden' ? 'text-golden-400' :
+                  action.color === 'success' ? 'text-success-400' :
+                  action.color === 'critical' ? 'text-critical-400' :
+                  'text-neutral-400'
+                }`} aria-hidden="true" />
               </div>
-              <p className="text-sm font-medium text-neutral-900">{action.label}</p>
+              <p className="text-sm font-medium text-golden-400">{action.label}</p>
             </button>
           ))}
         </div>
