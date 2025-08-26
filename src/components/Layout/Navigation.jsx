@@ -24,7 +24,7 @@ const Navigation = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <div className="w-10 h-10 bg-gradient-to-br from-golden-500 to-golden-600 rounded-xl flex items-center justify-center shadow-golden">
-              <Heart className="w-6 h-6 text-black" />
+              <Heart className="w-6 h-6 text-neutral-900" />
             </div>
             <span className="text-xl font-bold text-gradient-golden">
               DiabetesReversal
